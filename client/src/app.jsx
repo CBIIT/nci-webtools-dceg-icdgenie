@@ -1,5 +1,4 @@
 import { Suspense, lazy } from "react";
-import { RecoilRoot } from "recoil";
 import { BrowserRouter as Router, Routes, Route, NavLink } from "react-router-dom";
 import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
@@ -57,46 +56,44 @@ export default function App() {
   ];
 
   return (
-    <RecoilRoot>
-      <Router basename={import.meta.env.BASE_URL}>
-        <div className="d-flex flex-column flex-grow-1">
-          <Navbar
-            expand="lg"
-            variant="dark"
-            className="py-0 flex-none-auto shadow"
-            style={{ backgroundColor: "#F8F9A" }}
-          >
-            <Container>
-              <Navbar.Toggle aria-controls="app-navbar" />
-              <Navbar.Collapse id="app-navbar">
-                <Nav className="d-flex w-100 justify-content-center">
-                  {links.map((link, index) => (
-                    <NavLink
-                      key={`navlink-${index}`}
-                      to={link.route}
-                      className="nav-link mx-3"
-                      style={{ whiteSpace: "nowrap" }}
-                    >
-                      {link.title}
-                    </NavLink>
-                  ))}
-                </Nav>
-              </Navbar.Collapse>
-            </Container>
-          </Navbar>
-          <div id="main-content" className="d-flex flex-column flex-grow-1">
-            <ErrorBoundary fallback="">
-              <Suspense fallback={<Loader>Loading Page</Loader>}>
-                <Routes>
-                  {links.map((link, index) => (
-                    <Route exact key={`route-${index}`} path={link.route} element={<link.component />} />
-                  ))}
-                </Routes>
-              </Suspense>
-            </ErrorBoundary>
-          </div>
+    <Router basename={import.meta.env.BASE_URL}>
+      <div className="d-flex flex-column flex-grow-1">
+        <Navbar
+          expand="lg"
+          variant="dark"
+          className="py-0 flex-none-auto shadow"
+          style={{ backgroundColor: "#F8F9A" }}
+        >
+          <Container>
+            <Navbar.Toggle aria-controls="app-navbar" />
+            <Navbar.Collapse id="app-navbar">
+              <Nav className="d-flex w-100 justify-content-center">
+                {links.map((link, index) => (
+                  <NavLink
+                    key={`navlink-${index}`}
+                    to={link.route}
+                    className="nav-link mx-3"
+                    style={{ whiteSpace: "nowrap" }}
+                  >
+                    {link.title}
+                  </NavLink>
+                ))}
+              </Nav>
+            </Navbar.Collapse>
+          </Container>
+        </Navbar>
+        <div id="main-content" className="d-flex flex-column flex-grow-1">
+          <ErrorBoundary fallback="">
+            <Suspense fallback={<Loader>Loading Page</Loader>}>
+              <Routes>
+                {links.map((link, index) => (
+                  <Route exact key={`route-${index}`} path={link.route} element={<link.component />} />
+                ))}
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
         </div>
-      </Router>
-    </RecoilRoot>
+      </div>
+    </Router>
   );
 }

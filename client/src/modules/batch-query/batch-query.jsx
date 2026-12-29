@@ -1,9 +1,8 @@
-import { useRecoilState } from "recoil";
 import axios from "axios";
 import Loader from "../common/loader";
 import { Form, Container, Row, Col, Button, Popover, OverlayTrigger } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { formState, resultsState } from "./batch-query.state";
+import { useBatchQueryStore } from "./batch-query.state";
 import { readFileAsText, ExcelFile, ExcelSheet } from "./batch-query.utils";
 import { useState, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -12,8 +11,7 @@ import { faCircleQuestion } from "@fortawesome/free-solid-svg-icons";
 import BatchTable from "../../components/batch-table";
 
 export default function BatchQuery() {
-  const [form, setForm] = useRecoilState(formState);
-  const [results, setResults] = useRecoilState(resultsState);
+  const { form, setForm, results, setResults } = useBatchQueryStore();
   const mergeForm = (obj) => setForm({ ...form, ...obj });
   const mergeResults = (obj) => setResults({ ...results, ...obj });
   const [fileError, setFileError] = useState("")

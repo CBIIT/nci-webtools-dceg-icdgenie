@@ -1,4 +1,3 @@
-import { useRecoilState } from "recoil";
 import axios from "axios";
 import { Form, Container, Row, Col, Button, OverlayTrigger, Popover, Spinner } from "react-bootstrap";
 import { Link } from "react-router-dom";
@@ -9,7 +8,7 @@ import Loader from "../common/loader";
 import DirectionToggle from "../translate/direction-toggle";
 import { TranslateResult, TranslationDisclaimer } from "../translate/translation-result";
 import { readFileAsText, ExcelFile, ExcelSheet } from "../batch-query/batch-query.utils";
-import { formState, resultsState } from "./batch-translate.state";
+import { useBatchTranslateStore } from "./batch-translate.state";
 
 const SYSTEM_LABEL = { icd10: "ICD-10-CM", icd11: "ICD-11" };
 
@@ -42,8 +41,7 @@ function buildExport(results) {
 }
 
 export default function BatchTranslate() {
-  const [form, setForm] = useRecoilState(formState);
-  const [results, setResults] = useRecoilState(resultsState);
+  const { form, setForm, results, setResults } = useBatchTranslateStore();
   const mergeForm = (obj) => setForm({ ...form, ...obj });
   const [fileError, setFileError] = useState("");
   const [submitError, setSubmitError] = useState("");
