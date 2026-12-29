@@ -241,7 +241,7 @@ export default function Search() {
                   Did you mean: {(suggestions.map((e, index) =>
                     <>
                       {index ? ', ' : ''}
-                      <button type="button" className="btn btn-link p-0 align-baseline" style={{ fontSize: "inherit" }} onClick={() => handleSubmit(e)}>{e}</button>
+                      <button type="button" className="btn btn-link p-0 border-0 align-baseline" style={{ fontSize: "inherit", fontWeight: 500 }} onClick={() => handleSubmit(e)}>{e}</button>
                     </>
                   ))}
                 </span> :
