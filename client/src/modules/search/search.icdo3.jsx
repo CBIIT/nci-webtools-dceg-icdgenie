@@ -5,11 +5,9 @@ import { Grid, Table, TableHeaderRow, VirtualTable } from "@devexpress/dx-react-
 import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
 import Loader from "../common/loader";
-import { useSearchStore } from "./search.state";
 
 export default function ICDO3({ maps }) {
   const [loading, setLoading] = useState(false);
-  const setModal = useSearchStore((state) => state.setModal);
 
   const icdo3Columns = [
     { name: "code", title: "ICD-O-3 Code" },

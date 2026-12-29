@@ -241,7 +241,7 @@ export default function Search() {
                   Did you mean: {(suggestions.map((e, index) =>
                     <>
                       {index ? ', ' : ''}
-                      <a href={`${import.meta.env.BASE_URL}search`} onClick={(event) => { event.preventDefault(); handleSubmit(e); }}>{e}</a>
+                      <button type="button" className="btn btn-link p-0 align-baseline" style={{ fontSize: "inherit" }} onClick={() => handleSubmit(e)}>{e}</button>
                     </>
                   ))}
                 </span> :
