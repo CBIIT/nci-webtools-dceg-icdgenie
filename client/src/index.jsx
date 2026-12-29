@@ -1,13 +1,12 @@
 import React from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { reportWebVitals, sendToGoogleAnalytics } from "./reportWebVitals";
 import App from "./app";
 
-ReactDOM.render(
+createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,
-  document.getElementById("root"),
 );
 
 document.querySelector("[react-cloak]").removeAttribute("react-cloak");
