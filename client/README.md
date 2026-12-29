@@ -17,7 +17,8 @@ Builds the app for production into the `build` folder. This is what `docker/fron
 
 ### `npm run preview`
 
-Serves the production build locally. It does not proxy `/api`.
+Serves the production build on [http://localhost:4173](http://localhost:4173). `/api` is proxied to
+`http://localhost:9000`, the same as the dev server.
 
 ### `npm test`
 
