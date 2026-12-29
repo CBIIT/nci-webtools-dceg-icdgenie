@@ -21,7 +21,7 @@ export default defineConfig({
     port: 3000,
     proxy: {
       // match /api and /api/... only, not client routes such as /api-access
-      "^/api(/|$)": "http://localhost:9000",
+      "^/api(/|\\?|$)": "http://localhost:9000",
     },
   },
   test: {
