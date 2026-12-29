@@ -26,4 +26,5 @@ Runs the tests once with [Vitest](https://vitest.dev/).
 
 ### `npm run lint`
 
-Runs ESLint with the config in `eslint.config.mjs`.
+Runs ESLint with the config in `eslint.config.mjs`. It currently reports findings in code that predates the config (mostly
+unescaped quotes and unused variables), so it exits with an error; it is not part of the build.
