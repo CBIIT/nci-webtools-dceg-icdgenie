@@ -12,7 +12,7 @@ export function asQueryParams(params) {
 
 export async function query(url, params, options, prependApiRoot = true) {
   if (prependApiRoot) {
-    url = [process.env.PUBLIC_URL, url].join("/");
+    url = import.meta.env.BASE_URL + url;
   }
 
   const fetchOptions = {
@@ -33,7 +33,7 @@ export async function query(url, params, options, prependApiRoot = true) {
 
 export async function post(url, params, options, prependApiRoot = true) {
   if (prependApiRoot) {
-    url = [process.env.PUBLIC_URL, url].join("/");
+    url = import.meta.env.BASE_URL + url;
   }
 
   const fetchOptions = {

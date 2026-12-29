@@ -329,7 +329,7 @@ export default function BatchQuery() {
                     checked={form.inputType === "icd10"}
                     onChange={handleChange}
                   />
-                  <a href={`${process.env.PUBLIC_URL}/files/icdgenie_example_icd10_patient_id.tsv`} className="small">(download sample)</a>
+                  <a href={`${import.meta.env.BASE_URL}files/icdgenie_example_icd10_patient_id.tsv`} className="small">(download sample)</a>
                 </div>
 
                 <div className="ms-5">
@@ -405,7 +405,7 @@ export default function BatchQuery() {
                     checked={form.inputType === "icd10pcs"}
                     onChange={handleChange}
                   />
-                  <a href={`${process.env.PUBLIC_URL}/files/icdgenie_example_icd10pcs.tsv`} className="small">(download sample)</a>
+                  <a href={`${import.meta.env.BASE_URL}files/icdgenie_example_icd10pcs.tsv`} className="small">(download sample)</a>
                 </div>
 
                 <div className="ms-5">
@@ -479,7 +479,7 @@ export default function BatchQuery() {
                     checked={form.inputType === "icd11"}
                     onChange={handleChange}
                   />
-                  <a href={`${process.env.PUBLIC_URL}/files/icdgenie_example_icd11.tsv`} className="small">(download sample)</a>
+                  <a href={`${import.meta.env.BASE_URL}files/icdgenie_example_icd11.tsv`} className="small">(download sample)</a>
                 </div>
 
                 <div className="ms-5">
@@ -558,7 +558,7 @@ export default function BatchQuery() {
                     checked={form.inputType === "icdo3"}
                     onChange={handleChange}
                   />
-                  <a href={`${process.env.PUBLIC_URL}/files/icdgenie_example_icdo3_morphology_site.tsv`} className="small">(download sample)</a>
+                  <a href={`${import.meta.env.BASE_URL}files/icdgenie_example_icdo3_morphology_site.tsv`} className="small">(download sample)</a>
                 </div>
 
                 <div className="ms-5">
@@ -665,7 +665,7 @@ export default function BatchQuery() {
                     checked={form.inputType === "icdo4"}
                     onChange={handleChange}
                   />
-                  <a href={`${process.env.PUBLIC_URL}/files/icdgenie_example_icdo4.tsv`} className="small">(download sample)</a>
+                  <a href={`${import.meta.env.BASE_URL}files/icdgenie_example_icdo4.tsv`} className="small">(download sample)</a>
                 </div>
                 <div className="ms-5">
                   <div className="d-flex">
