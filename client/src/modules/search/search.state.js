@@ -1,16 +1,13 @@
-import { atom, selectorFamily } from "recoil";
-import { getSearchResults } from "./search.utils";
+import { create } from "zustand";
 
-export const searchState = atom({
-  key: "search.searchState",
-  default: "",
-});
+export const defaultModal = {
+  open: false,
+  title: "",
+  body: "",
+};
 
-export const modalState = atom({
-  key: "search.modalState",
-  default: {
-    open: false,
-    title: "",
-    body: "",
-  },
-});
+// setModal replaces the whole value and accepts either a value or an updater function
+export const useSearchStore = create((set) => ({
+  modal: defaultModal,
+  setModal: (update) => set((state) => ({ modal: typeof update === "function" ? update(state.modal) : update })),
+}));

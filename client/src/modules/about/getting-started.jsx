@@ -1,6 +1,6 @@
 import { Container, Row, Col, Navbar, Nav } from "react-bootstrap";
 import { HashLink } from "react-router-hash-link";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import DataDictionary from "./images/data-dictionary.png";
 
@@ -66,7 +66,6 @@ function VideoTutorial({ src, label }) {
 }
 
 export default function Starter() {
-  const navigate = useNavigate();
 
   const [isMobile, setIsMobile] = useState(false);
 
@@ -168,9 +167,9 @@ export default function Starter() {
                 <li>1. Assess if you need to use</li>
                 <li >
                   <ul>
-                    <li><a href="javascript:void(0);" onClick={() => { navigate("/search") }}>Search</a> for a single entry.</li>
-                    <li><a href="javascript:void(0);" onClick={() => { navigate("/batch-query") }}>Batch Query</a> ({"<"} 5000 rows)</li>
-                    <li><a href="javascript:void(0);" onClick={() => { navigate("/api-access") }}>API Access </a> (1 to ≥ 5000 rows)</li>
+                    <li><Link to="/search">Search</Link> for a single entry.</li>
+                    <li><Link to="/batch-query">Batch Query</Link> ({"<"} 5000 rows)</li>
+                    <li><Link to="/api-access">API Access </Link> (1 to ≥ 5000 rows)</li>
                   </ul>
                 </li>
                 <li>
@@ -183,7 +182,7 @@ export default function Starter() {
                     <li>ICD-11 codes</li>
                     <li>ICD-O-3 morphology and/or topography codes</li>
                     <li>ICD-O-4 morphology and/or topography codes</li>
-                    <li>Text diagnoses [available for <a href="javascript:void(0);" onClick={() => { navigate("/search") }}>"Search"</a> (single query) only]</li>
+                    <li>Text diagnoses [available for <Link to="/search">"Search"</Link> (single query) only]</li>
                   </ul>
                 </li>
                 <li>3. Ensure your input values are properly formatted. Guidance is provided <HashLink smooth to="/getting-started/#formatting">below</HashLink></li>
@@ -209,14 +208,7 @@ export default function Starter() {
                 <h3 style={{ fontWeight: "bold" }}>Batch Query</h3>
                 <p>
                   ICD Genie will return the original information submitted with a new column added at the end with the search results. We recommend you submit a tab-delimited file (“.tsv”) with less than 5,000 rows by 2 columns (ICD-10) or 3 columns (ICD-O-3). If you have 5,000 or more rows, we recommend you use the{" "}
-                  <a
-                    href="javascript:void(0)"
-                    onClick={() => {
-                      navigate("/api-access");
-                    }}
-                  >
-                    API Access
-                  </a>
+                  <Link to="/api-access">API Access</Link>
                   .
                 </p>
                 <div>Batch Query does not...</div>
@@ -232,14 +224,7 @@ export default function Starter() {
                 <h3 style={{ fontWeight: "bold" }}>API</h3>
                 <p>
                   For more advanced searches and searches with large numbers of text or diagnosis code queries ({">"} 5,000 rows), we recommend{" "}
-                  <a
-                    href="javascript:void(0)"
-                    onClick={() => {
-                      navigate("/api-access");
-                    }}
-                  >
-                    API Access
-                  </a>
+                  <Link to="/api-access">API Access</Link>
                   .
                 </p>
               </Container>

@@ -1,5 +1,4 @@
 import { Suspense, useEffect, useState } from "react";
-import { useRecoilState } from "recoil";
 import axios from "axios";
 
 import { useNavigate, useSearchParams, useLocation, NavLink } from "react-router-dom";
@@ -7,7 +6,7 @@ import { Container, Row, Col, Modal, InputGroup, Form, Button } from "react-boot
 
 import Loader from "../common/loader";
 import SearchResults from "./search.results";
-import { modalState } from "./search.state";
+import { useSearchStore } from "./search.state";
 import ErrorBoundary from "../common/error-boundary";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -17,7 +16,7 @@ export default function Search() {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
-  const [modal, setModal] = useRecoilState(modalState);
+  const { modal, setModal } = useSearchStore();
   const query = searchParams.get("query");
 
   const [maps, setMaps] = useState({
@@ -242,7 +241,7 @@ export default function Search() {
                   Did you mean: {(suggestions.map((e, index) =>
                     <>
                       {index ? ', ' : ''}
-                      <a href="javascript:void(0)" onClick={() => handleSubmit(e)}>{e}</a>
+                      <button type="button" className="btn btn-link p-0 border-0 align-baseline" style={{ fontSize: "inherit", fontWeight: 500 }} onClick={() => handleSubmit(e)}>{e}</button>
                     </>
                   ))}
                 </span> :

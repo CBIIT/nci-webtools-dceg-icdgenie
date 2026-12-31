@@ -1,8 +1,7 @@
 import { Container, Row, Col, Accordion } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export default function FAQ() {
-    const navigate = useNavigate();
     return (
         <div className="h-100 bg-white">
             <Container className="py-3">
@@ -30,7 +29,7 @@ export default function FAQ() {
                     <Accordion.Item eventKey="2">
                         <Accordion.Header>3. I have more than 5,000 rows of diagnosis codes - do you have an R program?</Accordion.Header>
                         <Accordion.Body>
-                            <div>An R program is in development. At present we recommend the ICD Genie <a href="javascript:void(0)" onClick={() => { navigate('/api-access') }}>API access</a> for performing these large queries.</div>
+                            <div>An R program is in development. At present we recommend the ICD Genie <Link to="/api-access">API access</Link> for performing these large queries.</div>
                         </Accordion.Body>
                     </Accordion.Item>
                 </Accordion>

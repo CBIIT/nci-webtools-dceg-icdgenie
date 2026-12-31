@@ -1,9 +1,8 @@
-import { useRecoilState } from "recoil";
 import axios from "axios";
 import { Form, Container, Row, Col, Button } from "react-bootstrap";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import Loader from "../common/loader";
-import { formState, resultsState } from "./translate.state";
+import { useTranslateStore } from "./translate.state";
 import DirectionToggle from "./direction-toggle";
 import { TranslateResult, TranslationDisclaimer } from "./translation-result";
 import { useEffect, useState } from "react";
@@ -11,8 +10,7 @@ import { useEffect, useState } from "react";
 export default function Translate() {
   const location = useLocation();
   const navigate = useNavigate();
-  const [form, setForm] = useRecoilState(formState);
-  const [results, setResults] = useRecoilState(resultsState);
+  const { form, setForm, results, setResults } = useTranslateStore();
   const mergeForm = (obj) => setForm({ ...form, ...obj });
   const [submitError, setSubmitError] = useState("");
 
