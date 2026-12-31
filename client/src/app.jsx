@@ -58,7 +58,7 @@ export default function App() {
 
   return (
     <RecoilRoot>
-      <Router basename={process.env.PUBLIC_URL}>
+      <Router basename={import.meta.env.BASE_URL}>
         <div className="d-flex flex-column flex-grow-1">
           <Navbar
             expand="lg"
@@ -97,7 +97,6 @@ export default function App() {
           </div>
         </div>
       </Router>
-      {/* <pre>{JSON.stringify(process.env, null, 2)}</pre> */}
     </RecoilRoot>
   );
 }
